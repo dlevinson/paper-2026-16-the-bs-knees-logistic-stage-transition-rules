@@ -1,0 +1,253 @@
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.94\linewidth,
+    height=0.56\linewidth,
+    xmin=1994.5, xmax=2029.5,
+    ymin=0, ymax=100,
+    xlabel={Time},
+    ylabel={$y(t)$},
+    xlabel style={font=\sffamily},
+    ylabel style={font=\sffamily},
+    title={Synthetic logistic example and stage-transition estimators},
+    title style={font=\sffamily},
+    xtick={1995,2000,2005,2010,2015,2020,2025},
+    ytick={0,20,40,60,80,100},
+    scaled x ticks=false,
+    scaled y ticks=false,
+    tick label style={font=\sffamily},
+    x tick label style={
+        /pgf/number format/1000 sep={},
+        /pgf/number format/fixed,
+        /pgf/number format/precision=0,
+        font=\sffamily
+    },
+    y tick label style={
+        /pgf/number format/fixed,
+        /pgf/number format/precision=0,
+        font=\sffamily
+    },
+    legend style={
+        at={(0.03,0.97)},
+        anchor=north west,
+        align=left,
+        cells={anchor=west},
+        font=\sffamily\small,
+        draw=none,
+        fill=white,
+        fill opacity=0.9,
+        text opacity=1,
+        row sep=1pt
+    },
+    clip=false
+]
+
+% Logistic curve
+\addplot[
+    domain=1994.5:2029.5,
+    samples=400,
+    very thick,
+    color=blue
+]
+{95/(1 + exp(-0.35*(x-2012)))};
+\addlegendentry{Logistic curve}
+
+% Free segmented regression fit
+\addplot[
+    domain=1994.5:2006.357142857,
+    samples=2,
+    very thick,
+    color=orange
+]
+{-1627.483760377 + 0.8150104306*x};
+\addlegendentry{Free segmented regression}
+
+\addplot[
+    domain=2006.357142857:2017.607142857,
+    samples=2,
+    very thick,
+    color=orange,
+    forget plot
+]
+{-14149.677385051 + 7.0562689569*x};
+
+\addplot[
+    domain=2017.607142857:2029.5,
+    samples=2,
+    very thick,
+    color=orange,
+    forget plot
+]
+{-1599.830865759 + 0.8361053519*x};
+
+% Third-derivative dates
+\addplot[
+    color=teal!70!black,
+    densely dotted,
+    line width=1.4pt
+] coordinates {(2008.24,0) (2008.24,100)};
+\addlegendentry{Third-derivative}
+
+\addplot[
+    color=teal!70!black,
+    densely dotted,
+    line width=1.4pt,
+    forget plot
+] coordinates {(2015.76,0) (2015.76,100)};
+
+% Tangent-at-inflection dates
+\addplot[
+    color=red!80!black,
+    dashed,
+    line width=1.4pt
+] coordinates {(2006.29,0) (2006.29,100)};
+\addlegendentry{Tangent-at-inflection}
+
+\addplot[
+    color=red!80!black,
+    dashed,
+    line width=1.4pt,
+    forget plot
+] coordinates {(2017.71,0) (2017.71,100)};
+
+% Segmented-regression breakpoints
+\addplot[
+    color=purple!85!black,
+    dash dot dot,
+    line width=1.6pt
+] coordinates {(2006.36,0) (2006.36,100)};
+\addlegendentry{Segmented-regression breakpoints}
+
+\addplot[
+    color=purple!85!black,
+    dash dot dot,
+    line width=1.6pt,
+    forget plot
+] coordinates {(2017.61,0) (2017.61,100)};
+
+% Guide line at t0
+\addplot[
+    color=black!50,
+    loosely dashed,
+    line width=1pt,
+    forget plot
+] coordinates {(2012,0) (2012,100)};
+
+
+% Labels for guides
+\node[font=\sffamily\scriptsize, text=black!70, anchor=south] at (axis cs:2012,100) {$t_0$};
+\node[font=\sffamily\scriptsize, text=black!70, anchor=south west] at (axis cs:1995,47.5) {$K/2$};
+
+% Guide line at K/2
+\addplot[
+    color=black!50,
+    loosely dotted,
+    line width=1pt,
+    forget plot
+] coordinates {(1994.5,47.5) (2029.5,47.5)};
+
+
+% Guide lines at 10%, 15%, 85%, and 90% of K
+\addplot[
+    color=black!20,
+    densely dashed,
+    line width=0.8pt,
+    forget plot
+] coordinates {(1994.5,9.5) (2029.5,9.5)};
+
+\addplot[
+    color=black!30,
+    densely dotted,
+    line width=0.8pt,
+    forget plot
+] coordinates {(1994.5,14.25) (2029.5,14.25)};
+
+\addplot[
+    color=black!30,
+    densely dotted,
+    line width=0.8pt,
+    forget plot
+] coordinates {(1994.5,80.75) (2029.5,80.75)};
+
+\addplot[
+    color=black!20,
+    densely dashed,
+    line width=0.8pt,
+    forget plot
+] coordinates {(1994.5,85.5) (2029.5,85.5)};
+
+% Horizontal guides for tangent-at-inflection levels
+\addplot[
+    color=red!80!black,
+    opacity=0.22,
+    dashed,
+    line width=0.9pt,
+    forget plot
+] coordinates {(1994.5,11.32) (2029.5,11.32)};
+
+\addplot[
+    color=red!80!black,
+    opacity=0.22,
+    dashed,
+    line width=0.9pt,
+    forget plot
+] coordinates {(1994.5,83.68) (2029.5,83.68)};
+
+% Horizontal guides for third-derivative levels
+\addplot[
+    color=teal!70!black,
+    opacity=0.22,
+    densely dotted,
+    line width=0.9pt,
+    forget plot
+] coordinates {(1994.5,20.07) (2029.5,20.07)};
+
+\addplot[
+    color=teal!70!black,
+    opacity=0.22,
+    densely dotted,
+    line width=0.9pt,
+    forget plot
+] coordinates {(1994.5,74.93) (2029.5,74.93)};
+
+% Optional horizontal guides for 15%-85% benchmark
+\addplot[
+    color=black!45,
+    opacity=0.14,
+    densely dashed,
+    line width=0.8pt,
+    forget plot
+] coordinates {(1994.5,14.25) (2029.5,14.25)};
+
+\addplot[
+    color=black!45,
+    opacity=0.14,
+    densely dashed,
+    line width=0.8pt,
+    forget plot
+] coordinates {(1994.5,80.75) (2029.5,80.75)};
+
+
+
+%\node[font=\sffamily\scriptsize, text=black!45, anchor=west] at (axis cs:2029.7,9.5) {$0.10K$};
+%\node[font=\sffamily\scriptsize, text=black!55, anchor=west] at (axis cs:2029.7,14.25) {$0.15K$};
+\node[font=\sffamily\scriptsize, text=black!70, anchor=south west] at (axis cs:1995,47.5) {$K/2$};
+%\node[font=\sffamily\scriptsize, text=black!55, anchor=west] at (axis cs:2029.7,80.75) {$0.85K$};
+%\node[font=\sffamily\scriptsize, text=black!45, anchor=west] at (axis cs:2029.7,85.5) {$0.90K$};
+
+
+\node[font=\sffamily\scriptsize, text=red!80!black, anchor=west, opacity=0.75] at (axis cs:2029.7,11.32) {$0.119K$};
+\node[font=\sffamily\scriptsize, text=red!80!black, anchor=west, opacity=0.75] at (axis cs:2029.7,83.68) {$0.881K$};
+
+\node[font=\sffamily\scriptsize, text=teal!70!black, anchor=west, opacity=0.75] at (axis cs:2029.7,20.07) {$0.211K$};
+\node[font=\sffamily\scriptsize, text=teal!70!black, anchor=west, opacity=0.75] at (axis cs:2029.7,74.93) {$0.789K$};
+
+\node[font=\sffamily\scriptsize, text=black!50, anchor=west, opacity=0.65] at (axis cs:2029.7,14.25) {$0.15K$};
+\node[font=\sffamily\scriptsize, text=black!50, anchor=west, opacity=0.65] at (axis cs:2029.7,80.75) {$0.85K$};
+
+\end{axis}
+\end{tikzpicture}
+\caption{Synthetic logistic example used for the segmented-regression illustration in Table~2, with $b=0.35$, $t_0=2012$, and $K=95$. Blue shows the logistic curve, orange the fitted continuous three-segment regression, teal the third-derivative, red the tangent-at-inflection, and purple the segmented-regression breakpoints. Grey guide lines mark $t_0$, $K/2$, and the 10\%, 15\%, 85\%, and 90\% levels of $K$.}
+\label{fig:synthetic-knees}
+\end{figure}

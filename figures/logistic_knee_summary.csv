@@ -1,0 +1,6 @@
+Technology,b,t0,K,Tangent knee 1,Segmented knee 1,Curvature knee 1,Curvature knee 2,Segmented knee 2,Tangent knee 2,Seg - Tang (left),Seg - Curv (left),Seg - Curv (right),Seg - Tang (right),SSE of segmented fit,Unit
+Fixed-line telephones,0.06,1950,80,1916.67,1917.0,1928.05,1971.95,1983.0,1983.33,0.33,-11.05,11.05,-0.33,1076.95,households per 100
+Mobile phones,0.18,1998,110,1986.89,1986.92,1990.68,2005.32,2008.92,2009.11,0.03,-3.77,3.6,-0.19,681.49,subscriptions per 100
+Smartphones,0.35,2012,95,2006.29,2006.36,2008.24,2015.76,2017.61,2017.71,0.07,-1.88,1.84,-0.11,265.25,users per 100 adults
+EV sales share,0.16,2032,85,2019.5,2019.5,2023.77,2040.23,2044.5,2044.5,0.0,-4.27,4.27,0.0,459.2,percent of new sales
+Solar PV capacity,0.22,2028,250,2018.91,2018.98,2022.01,2033.99,2036.98,2037.09,0.07,-3.04,2.99,-0.11,2891.32,GW

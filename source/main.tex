@@ -1,0 +1,365 @@
+\documentclass[12pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{setspace}
+\usepackage{parskip}
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{natbib}
+\usepackage{tikz}
+\usepackage{xcolor}
+\usepackage{listings}
+
+\lstdefinestyle{pythonstyle}{
+    language=Python,
+    basicstyle=\ttfamily\small,
+    keywordstyle=\bfseries,
+    commentstyle=\itshape,
+    stringstyle=\ttfamily,
+    showstringspaces=false,
+    breaklines=true,
+    breakatwhitespace=false,
+    columns=fullflexible,
+    keepspaces=true,
+    frame=single,
+    rulecolor=\color{black},
+    tabsize=4,
+    captionpos=b,
+    numbers=left,
+    numberstyle=\tiny,
+    xleftmargin=2em,
+    framexleftmargin=1.5em
+}
+
+% In preamble:
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+\setstretch{1.08}
+
+\title{The `b's' Knees: Logistic Stage-Transition Rules as Percentile Conventions on a Standardised Time Scale}
+%\author{David Levinson}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Logistic diffusion is often described as passing through early growth, rapid growth, and maturity, but the dates separating these stages, the knees of the curve, are defined in different ways across fields. This note brings several familiar stage-transition rules for the standard logistic curve into one common form. The main point is that each symmetric analytic rule can be written as $t_0 \pm c/b$, where $b$ is the logistic growth-rate parameter and $t_0$ is the inflection date. Equivalently, each rule implies a fixed percentile window of the asymptote $K$. In particular, the rule based on zeros of the third-derivative implies 21.13\% to 78.87\% of $K$, and the tangent-at-inflection rule implies 11.92\% to 88.08\% of $K$. A small synthetic example also shows how a free three-segment linear regression compares with  analytic conventions. This paper clarifies conventions that are often conceived of as conceptually distinct.
+\end{abstract}
+
+\section{Questions}
+
+Logistic curves are widely used to describe growth and diffusion in biology, infrastructure, and technology studies \citep{rogers2003,marchetti1979,nakicenovic1991book,grubler1991,meyer1999,meade2006,garrison2014transportation}. In the technology-diffusion literature, a common summary is the midpoint together with a duration measure, usually the time from 10\% to 90\% of the asymptote \citep{marchetti1979,nakicenovic1991book,grubler1991,meyer1999,bento2016}. In other settings, authors use tangent constructions or higher-derivative characteristic points to identify transitions (knees of the curve) from birth to rapid growth, and from rapid growth toward saturation \citep{passos2012,rzadkowski2014}.
+
+Stage-transition rules for sigmoid curves can be classified by the mathematical object they use. Convention-based rules select fixed percentiles or fixed offsets from the midpoint. Shape-based rules use derivatives or geometric curvature of the fitted curve. Estimator-based rules infer breakpoints from piecewise regressions, splines, or statistical stopping criteria. Decision-based rules use a stopping criterion rather than a geometric landmark.  These families can yield similar dates in some settings, but they are conceptually distinct because they optimise or threshold different quantities.
+
+This note brings several familiar rules into one common form to make their relationship transparent. The goal is not to introduce a new estimator. It is to show that several stage-transition rules used for the standard logistic are equivalent to choosing different percentile windows on a standardised time scale.
+
+\section{Methods}
+
+\begin{table}[h!]
+\centering
+\caption{Notation}
+\begin{tabular}{ll}
+\toprule
+Symbol & Meaning \\
+\midrule
+$b$ & logistic growth-rate parameter \\
+$c$ & rule-specific half-width constant on the standardised time scale \\
+$K$ & asymptote or carrying capacity \\
+$p(z)$ & normalised level, $y(t)/K$ \\
+$t$ & time \\
+$t_L,t_R$ & left and right stage-transition dates \\
+$t_0$ & inflection date \\
+$y(t)$ & logistic level at time $t$ \\
+$\hat y(t)$ & fitted piecewise-linear approximation at time $t$ \\
+$z$ & standardised time, $b(t-t_0)$ \\
+$\alpha$ & intercept in the segmented model \\
+$\beta_1$ & baseline slope in the segmented model \\
+$\beta_2,\beta_3$ & slope changes after $\tau_1$ and $\tau_2$ \\
+$\tau_1,\tau_2$ & first and second breakpoint dates in the segmented model \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The analytic rules considered here represent two common ways of defining transition dates, namely a derivative-based rule and a geometric construction, while the percentile conventions provide explicit reference windows for comparison. Appendix~A places these within a broader taxonomy, and Appendix~B gives the algebra for the closed-form constants.
+
+Consider the standard logistic function
+
+\begin{equation}
+y(t)=\frac{K}{1+\exp[-b(t-t_0)]},
+\end{equation}
+
+where $K$ is the asymptote, $b>0$ is the growth-rate parameter, and $t_0$ is the inflection date. Define the standardised time coordinate
+
+\begin{equation}
+z=b(t-t_0),
+\end{equation}
+
+and the normalised level
+
+\begin{equation}
+p(z)=\frac{y(t)}{K}=\frac{1}{1+e^{-z}}.
+\end{equation}
+
+For the standard logistic, any symmetric stage-transition rule can be written as
+
+\begin{equation}
+t_L=t_0-\frac{c}{b}, \qquad t_R=t_0+\frac{c}{b},
+\end{equation}
+
+where $c>0$ is a rule-specific constant on the standardised time scale. The corresponding right-side level is
+
+\begin{equation}
+p=\frac{1}{1+e^{-c}},
+\end{equation}
+
+so the full symmetric percentile window is
+
+\begin{equation}
+(1-p,\ p).
+\end{equation}
+
+This re-expression is useful because it places different transition conventions on the same scale. Once written in this form, apparently different symmetric rules differ only in the constant $c$, and therefore in the implied central percentile window of the asymptote $K$.
+
+The closed-form rules considered here are as follows.
+
+\paragraph{Third-derivative rule}
+This rule identifies the two symmetric dates at which the third derivative of the logistic is zero. For the standard logistic, that yields
+
+\begin{equation}
+c_{y'''}=\ln(2+\sqrt{3}) \approx 1.317,
+\end{equation}
+
+which corresponds to the percentile window 21.13\% to 78.87\% of $K$.
+
+\paragraph{Tangent-at-inflection rule}
+This rule draws the tangent line at the inflection point and uses its intersections with the lower and upper asymptotes to define the transition dates. For the standard logistic, this gives
+
+\begin{equation}
+c_{\mathrm{tan}}=2,
+\end{equation}
+
+which corresponds to the percentile window 11.92\% to 88.08\% of $K$.
+
+\paragraph{Percentile conventions}
+The standard diffusion-duration convention defines the transition window as the period between 10\% and 90\% of $K$, giving
+
+\begin{equation}
+c_{10\text{-}90}=\ln\!\left(\frac{0.9}{0.1}\right)approx 2.197.
+\end{equation}
+
+Similarly, the commonly used 15\% to 85\% window implies
+
+\begin{equation}
+c_{15\text{-}85}=\ln\!\left(\frac{0.85}{0.15}\right)\approx 1.735.
+\end{equation}
+
+These percentile conventions are included as explicit reference points for comparison with the derivative-based and tangent-based rules.
+
+\paragraph{Illustrative fitted benchmark}
+To compare these fixed conventions with an estimated breakpoint method, consider the continuous three-segment linear model
+
+\begin{equation}
+\hat y(t)=\alpha+\beta_1 t+\beta_2 \max(0,t-\tau_1)+\beta_3 \max(0,t-\tau_2),
+\qquad \tau_1<\tau_2.
+\end{equation}
+
+This hinge specification imposes continuity at both breakpoints. The estimated breakpoints $(\tau_1,\tau_2)$ are chosen by least squares. Unlike the closed-form rules above, this fitted benchmark does not imply a universal constant $c$ in $t_0 \pm c/b$. Its breakpoints depend on the fitting window, weighting, observation grid, and model specification.
+
+For transparency, the comparison uses one exact synthetic logistic example with $b=0.35$, $t_0=2012$, and $K=95$, observed on the symmetric window $[t_0-6/b,\ t_0+6/b]$ at intervals of 0.25 time units. The value of $K$ does not affect the breakpoint dates and is chosen arbitrarily.  Candidate breakpoints are restricted to the observation grid and to specifications leaving at least 10\% of observations in each segment. For each candidate pair, coefficients are estimated by ordinary least squares using the hinge basis above. The reported breakpoints are the pair that minimise the residual sum of squares. %The calculation was carried out in Python using a brute-force search with \texttt{numpy.linalg.lstsq}. 
+The calculation was carried out in Python using a brute-force search with \texttt{numpy.linalg.lstsq}. The script used to generate the synthetic example, estimate the free segmented-regression breakpoints, and reproduce Figure \ref{fig:synthetic-knees} is provided in the Appendix %[or at: repository DOI/URL].
+
+
+\section{Findings}
+
+\input{Figures/synthetic-knees.tex}
+
+
+Figure~\ref{fig:synthetic-knees} shows that the segmented-regression breakpoints lie very close to the tangent-at-inflection dates and farther from the third-derivative dates. The estimated breakpoints are 2006.36 and 2017.61, compared with 2006.29 and 2017.71 for the tangent rule, 2007.04 and 2016.96 for the 15\% to 85\% benchmark, and 2008.24 and 2015.76 for the third-derivative rule. For estimation, the segmented fit is left unconstrained, so the fitted piecewise-linear approximation can fall slightly below zero near the edge of the fitting window, or above $K$, even though the logistic curve itself remains bounded between 0 and $K$.
+
+%Figure~\ref{fig:synthetic-knees} compares three ways to identify stage-transition dates for the same synthetic logistic example used in Table~2, with $b=0.35$, $t_0=2012$, and $K=95$. One can define transition dates from the intersections of the tangent at the inflection point with the lower and upper asymptotes, giving $t_0-2/b$ and $t_0+2/b$. One can instead use the third-derivative rule, which gives $t_0 \pm \ln(2+\sqrt{3})/b$. As a third approach, we fit a continuous three-segment linear model and estimate the two breakpoints by least squares. The segmented-regression dates are included only as an estimator-based comparison and are not invariant properties of the logistic curve itself. In this synthetic example, the segmented-regression breakpoints lie very close to the tangent-based dates, while the third-derivative dates fall later on the left and earlier on the right. For estimation, the segmented fit is left unconstrained, so the fitted piecewise-linear approximation can fall slightly below zero near the edge of the fitting window (or above $K$) even though the logistic curve itself remains non-negative (or below $K$). %For display in Figure~\ref{fig:synthetic-knees}, the segmented line is truncated at zero so that the graphic respects the natural lower bound of the quantity being plotted. 
+
+
+The main result is a compact unification. The common analytic stage-transition rules for the standard logistic differ only by the constant $c$ in $t_0 \pm c/b$. Table~\ref{tab:rules} reports the implied percentile windows and widths.
+
+\begin{table}[h!]
+\centering
+\caption{Equivalent stage-transition estimators and conventions for the standard logistic}
+\label{tab:rules}
+\begin{tabular}{lccc}
+\toprule
+Rule & $c$ & Equivalent window in $K$ & Width $2c/b$ \\
+\midrule
+Third-derivative & $\ln(2+\sqrt{3})$ & 21.13\% to 78.87\% & $2.634/b$ \\
+Tangent-at-inflection & $2$ & 11.92\% to 88.08\% & $4/b$ \\
+\textit{Percentile Conventions} \\
+10\% to 90\% duration & $\ln(0.90/0.10)$ & 10\% to 90\% & $4.394/b$ \\
+15\% to 85\% duration & $\ln(0.85/0.15)$ & 15\% to 85\% & $3.469/b$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+This yields the exact ordering
+
+\begin{equation}
+\ln(2+\sqrt{3}) < \ln(0.85/0.15) < 2 < \ln(0.90/0.10),
+\end{equation}
+
+that is, approximately
+
+\begin{equation}
+1.317 < 1.735 < 2.000 < 2.197.
+\end{equation}
+
+Accordingly, the third-derivative rule defines the narrowest central transition window of the four rules shown here, the 15\% to 85\% benchmark is wider, the tangent rule wider again, and the 10\% to 90\% diffusion-duration measure wider still.
+
+A second implication is interpretive. Rules that are often motivated in different ways are analytically equivalent once written on the standardised time axis. The third-derivative rule can be read as an implicit 21.13\% to 78.87\% convention. The tangent rule can be read as an implicit 11.92\% to 88.08\% convention. The 10\% to 90\% diffusion duration, widely used in the technology-substitution literature, is simply another member of the same family \citep{marchetti1979,nakicenovic1991book,grubler1991,meyer1999}.
+
+%Table~\ref{tab:segexample} gives one illustrative example for the free segmented regression. 
+For the synthetic logistic described in the Methods section, the estimated segmented-regression breakpoints are 2006.36 and 2017.61. These are very close to the tangent-at-inflection dates, 2006.29 and 2017.71, and farther from the 15\% to 85\% dates, 2007.04 and 2016.96, and from the third-derivative dates, 2008.24 and 2015.76. In this exact-logistic example, the free segmented fit therefore behaves much like the tangent rule. 
+%That is not a theorem. It is a property of this fitting setup. 
+This pattern is also geometrically intuitive, because the tangent-at-inflection construction gives the best local linear approximation at the point of maximum slope, so a piecewise-linear fit to an exact logistic can be expected to gravitate toward it.
+
+%\begin{table}[h!]
+%\centering
+%\caption{Illustrative free segmented-regression example for an exact logistic %curve}
+%\label{tab:segexample}
+%\begin{tabular}{lcc}
+%\toprule
+%Method & Left date & Right date \\
+%\midrule
+%Third-derivative rule & 2008.24 & 2015.76 \\
+%15\% to 85\% benchmark & 2007.04 & 2016.96 \\
+%Tangent at inflection & 2006.29 & 2017.71 \\
+%Free segmented regression & 2006.36 & 2017.61 \\
+%\bottomrule
+%\end{tabular}
+%\end{table}
+
+A third implication concerns terminology. In diffusion studies, authors often discuss phases such as emergence, rapid growth, and maturity \citep{rogers2003,meade2006}. But the exact dates of the phase boundaries are usually not theory-implied. They are convention-implied. For the standard logistic, choosing a stage-transition rule is equivalent to choosing a percentile window, whether that choice is made explicitly, as in 10\% to 90\%, or implicitly, as in the tangent and third-derivative rules. The 15\% to 85\% benchmark is useful for comparison because it lies between the third-derivative and tangent rules, but it remains a heuristic reference point.
+
+%The main practical consequence is straightforward. 
+Authors using logistic curves should state their transition convention directly to make comparisons across studies easier and reduce the risk that different percentile conventions are mistaken for substantive disagreement about the underlying diffusion process.
+
+\clearpage
+\bibliographystyle{plainnat}
+\bibliography{logistic_knees}
+\clearpage
+
+\appendix
+
+\section{Appendix: A Taxonomy of Logistic Stage-Transition Rules}
+
+Stage-transition rules for logistic and other sigmoid curves can be classified by the mathematical object they use. This appendix distinguishes four broad families.
+
+\paragraph{Convention-based rules}
+
+Convention-based rules define stage boundaries by fixed locations on the fitted curve. These include fixed percentile windows, such as 10\% to 90\% or 15\% to 85\%, and fixed offsets from the midpoint, such as the tangent-at-inflection rule. For the standard logistic, these rules can be written in the common form
+\begin{equation}
+t_L=t_0-\frac{c}{b}, \qquad t_R=t_0+\frac{c}{b},
+\end{equation}
+so they are equivalent to fixed percentile windows of the asymptote.
+
+\paragraph{Shape-based rules}
+
+Shape-based rules use properties of the fitted curve itself. These include the inflection point, where $y''(t)=0$, the third-derivative rule, where $y'''(t)=0$, and higher-order characteristic-point rules. A related but distinct geometric family uses extrema of curvature,
+\begin{equation}
+\kappa(t)=\frac{|y''(t)|}{\left(1+[y'(t)]^2\right)^{3/2}}.
+\end{equation}
+Some shape-based rules reduce neatly to fixed percentile windows for the standard logistic, while others do not. In particular, the third-derivative rule and the geometric-curvature rule diverge in general because the former identifies extrema of $y''(t)$, whereas the latter identifies extrema of geometric curvature, which depends on both $y''(t)$ and $y'(t)$.
+
+\paragraph{Estimator-based rules}
+
+Estimator-based rules infer stage boundaries from an auxiliary fitted model rather than from a fixed convention on the logistic itself. These include segmented regression, spline-based breakpoints, and change-point estimators. Such rules do not in general imply a universal constant $c$ in $t_0 \pm c/b$, because their results depend on the fitting window, weighting, grid, and model constraints.
+
+\paragraph{Decision-based rules}
+
+Decision-based rules define stage boundaries by a stopping criterion rather than by a geometric or algebraic landmark. Examples include rules based on the first date at which growth becomes statistically indistinguishable from saturation, or the first date at which incremental growth falls below a chosen threshold. These rules are often useful in applications, but they are not purely structural properties of the fitted logistic.
+
+%\paragraph{Scope of the present note}
+
+%The main text focuses on the subset of stage-transition rules that are most directly comparable on a common standardised time scale. In particular, it emphasises convention-based rules that map into fixed percentile windows for the standard logistic, while using segmented regression as one estimator-based benchmark. The broader taxonomy here clarifies that these are only one part of a larger family of possible stage-transition definitions.
+
+\clearpage
+
+\section{Appendix: Derivations for the Closed-Form Constants Used in the Main Text}
+
+Using the standardised form
+\begin{equation}
+p(z)=\frac{1}{1+e^{-z}},
+\end{equation}
+the derivatives with respect to $z$ are
+\begin{equation}
+p'(z)=p(1-p),
+\end{equation}
+\begin{equation}
+p''(z)=p(1-p)(1-2p),
+\end{equation}
+\begin{equation}
+p'''(z)=p(1-p)(1-6p+6p^2).
+\end{equation}
+
+Because
+\begin{equation}
+y'''(t)=Kb^3 p'''(z),
+\end{equation}
+the non-trivial zeros of $y'''(t)$ satisfy
+\begin{equation}
+1-6p+6p^2=0,
+\end{equation}
+so
+\begin{equation}
+p_{\pm}=\frac{3\pm\sqrt{3}}{6}.
+\end{equation}
+
+At the upper root,
+\begin{equation}
+\frac{p_{+}}{1-p_{+}}=2+\sqrt{3},
+\end{equation}
+while at the lower root,
+\begin{equation}
+\frac{p_{-}}{1-p_{-}}=2-\sqrt{3}=(2+\sqrt{3})^{-1}.
+\end{equation}
+
+Hence the corresponding standardised times are symmetric,
+\begin{equation}
+z=\pm \ln(2+\sqrt{3}),
+\end{equation}
+which implies
+\begin{equation}
+c_{y'''}=\ln(2+\sqrt{3}).
+\end{equation}
+
+At the inflection point,
+\begin{equation}
+y(t_0)=\frac{K}{2}, \qquad y'(t_0)=\frac{bK}{4},
+\end{equation}
+so the tangent is
+\begin{equation}
+y=\frac{K}{2}+\frac{bK}{4}(t-t_0).
+\end{equation}
+
+Setting this equal to $0$ and to $K$ gives
+\begin{equation}
+t=t_0-\frac{2}{b}, \qquad t=t_0+\frac{2}{b},
+\end{equation}
+and therefore
+\begin{equation}
+c_{\mathrm{tan}}=2.
+\end{equation}
+
+\clearpage
+
+\section{Appendix: Python Script}
+
+This Appendix provides the Python script used to generate the synthetic logistic example, estimate the free segmented-regression breakpoints by brute-force least-squares search over candidate breakpoint pairs on the observation grid, and reproduce Figure \ref{fig:synthetic-knees}.
+
+\input{SI-python.py}
+
+\end{document}
