@@ -1,5 +1,9 @@
 # The 'b's' Knees: Logistic Stage-Transition Rules
 
+## Contribution
+
+This note unifies several apparently different rules for identifying the “knees” of logistic diffusion curves. Expressing symmetric transition dates as `t0 ± c/b` shows that derivative, tangent, and percentile conventions differ only in their implied central percentile windows, while a synthetic comparison clarifies how analytic rules relate to segmented regression.
+
 Data, code, and source package for:
 
 Levinson, David. 2026. "The 'b's' Knees: Logistic Stage-Transition Rules as Percentile Conventions on a Standardised Time Scale." Findings, June 1. https://doi.org/10.32866/001c.162369
